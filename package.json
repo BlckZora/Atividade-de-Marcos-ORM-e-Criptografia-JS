@@ -20,5 +20,13 @@
   "homepage": "https://github.com/BlckZora/Atividade-de-Marcos-ORM-e-Criptografia-JS#readme",
   "dependencies": {
     "@prisma/client": "^6.19.3"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
   }
 }
