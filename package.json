@@ -1,0 +1,24 @@
+{
+  "name": "atividade-de-marcos-orm-e-criptografia-js",
+  "version": "1.0.0",
+  "description": "Atividade em grupo de pelo menos 9 pessoas do Professor Marcos Cesar.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlckZora/Atividade-de-Marcos-ORM-e-Criptografia-JS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BlckZora/Atividade-de-Marcos-ORM-e-Criptografia-JS/issues"
+  },
+  "homepage": "https://github.com/BlckZora/Atividade-de-Marcos-ORM-e-Criptografia-JS#readme",
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
+}
