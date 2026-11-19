@@ -2,15 +2,15 @@ const bcrypt = require('bcrypt');
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
-const SALT_ROUNDS = 12; // 12 para o hash começar com $2b$12$
+const SALT_ROUNDS = 12; // 12 para o hash comeÃ§ar com $2b$12$
 
 // Cadastro seguro
 async function registerUser(name, email, plainPassword) {
   if (!plainPassword || plainPassword.length < 8) {
-    throw new Error('A senha deve ter no mínimo 8 caracteres.');
+    throw new Error('A senha deve ter no mÃ­nimo 8 caracteres.');
   }
 
-  // Gera o hash (o salt já vem embutido no resultado)
+  // Gera o hash (o salt jÃ¡ vem embutido no resultado)
   const hashedPassword = await bcrypt.hash(plainPassword, SALT_ROUNDS);
 
   const user = await prisma.user.create({
@@ -26,14 +26,14 @@ async function registerUser(name, email, plainPassword) {
 async function authenticateUser(email, plainPassword) {
   const user = await prisma.user.findUnique({ where: { email } });
 
-  // Mesma mensagem para usuário inexistente e senha errada
+  // Mesma mensagem para usuÃ¡rio inexistente e senha errada
   if (!user) {
-    throw new Error('Credenciais inválidas.');
+    throw new Error('Credenciais invÃ¡lidas.');
   }
 
   const isPasswordValid = await bcrypt.compare(plainPassword, user.password);
   if (!isPasswordValid) {
-    throw new Error('Credenciais inválidas.');
+    throw new Error('Credenciais invÃ¡lidas.');
   }
 
   const { password, ...userWithoutPassword } = user;
