@@ -1,4 +1,5 @@
 require('dotenv/config');
+const bcrypt = require('bcrypt');
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
@@ -8,10 +9,11 @@ async function main() {
         data: {
             name: 'Ada Lovelace',
             email: 'ada@example.com',
+            password: await bcrypt.hash('SenhaTeste123', 12),
             tasks: {
                 create: [
-                    {title: 'Construir algoritimo inicial',completed: true },
-                    {title: 'Revisar anotações de Babbage', completed: false }
+                    { title: 'Construir algoritmo inicial', completed: true },
+                    { title: 'Revisar anotações de Babbage', completed: false }
                 ]
             }
         },
