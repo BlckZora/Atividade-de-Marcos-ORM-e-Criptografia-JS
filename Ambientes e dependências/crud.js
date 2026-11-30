@@ -4,7 +4,7 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 async function main() {
-    // Create (1:N transacional)
+
     const newUser = await prisma.user.create({
         data: {
             name: 'Ada Lovelace',
@@ -21,21 +21,21 @@ async function main() {
     });
     console.log('Usuário Criado', newUser);
 
-    // READ com Filtro
+
     const tasks = await prisma.task.findMany({
         where: { completed: false },
         include: { user: true }
     });
     console.log('Tarefas Pendentes', tasks);
 
-    // UPDATE
+    
     const updatedTask = await prisma.task.update({
         where: { id: tasks[0].id },
         data: { completed: true }
     });
     console.log('Tarefa Atualizada', updatedTask);
 
-    // DELETE
+   
     await prisma.user.delete({
         where: { id: newUser.id }
     });
